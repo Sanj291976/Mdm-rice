@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rice Stock Book</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:5px;
+background:#f2f2f2;
+}
+
+h3{
+text-align:center;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+font-size:13px;
+background:white;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:4px;
+text-align:center;
+}
+
+th{
+background:#2e7d32;
+color:white;
+}
+
+input{
+width:55px;
+font-size:13px;
+text-align:center;
+}
+
+button{
+width:48%;
+padding:10px;
+margin:5px 1%;
+font-size:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h3>MDM + Bal Vatika Rice Stock</h3>
+
+<button onclick="addRow()">Add Entry</button>
+<button onclick="clearData()">Clear</button>
+
+<table id="stockTable">
+
+<tr>
+<th>Date</th>
+<th>Open</th>
+<th>Rec</th>
+<th>Total</th>
+<th>MDM Out</th>
+<th>Bal Vatika Out</th>
+<th>Out</th>
+<th>Close</th>
+</tr>
+
+</table>
+
+<script>
+
+let lastClosing = 0
+
+function saveData(){
+
+localStorage.setItem("riceStock",
+document.getElementById("stockTable").innerHTML)
+
+}
+
+function loadData(){
+
+let data = localStorage.getItem("riceStock")
+
+if(data){
+
+document.getElementById("stockTable").innerHTML = data
+
+}
+
+}
+
+function addRow(){
+
+let table=document.getElementById("stockTable")
+
+let row=table.insertRow(-1)
+
+let c1=row.insertCell(0)
+let c2=row.insertCell(1)
+let c3=row.insertCell(2)
+let c4=row.insertCell(3)
+let c5=row.insertCell(4)
+let c6=row.insertCell(5)
+let c7=row.insertCell(6)
+let c8=row.insertCell(7)
+
+c1.innerHTML='<input type="date">'
+c2.innerHTML='<input type="number" value="'+lastClosing+'" class="open">'
+c3.innerHTML='<input type="number" class="rec">'
+c4.innerHTML='<span class="total">0</span>'
+c5.innerHTML='<input type="number" class="mdm">'
+c6.innerHTML='<input type="number" class="bal">'
+c7.innerHTML='<span class="out">0</span>'
+c8.innerHTML='<span class="close">0</span>'
+
+row.addEventListener("input",function(){
+
+let open=row.querySelector(".open").value*1||0
+let rec=row.querySelector(".rec").value*1||0
+let mdm=row.querySelector(".mdm").value*1||0
+let bal=row.querySelector(".bal").value*1||0
+
+let total=open+rec
+let out=mdm+bal
+let close=total-out
+
+row.querySelector(".total").innerText=total.toFixed(2)
+row.querySelector(".out").innerText=out.toFixed(2)
+row.querySelector(".close").innerText=close.toFixed(2)
+
+lastClosing=close
+
+saveData()
+
+})
+
+saveData()
+
+}
+
+function clearData(){
+
+localStorage.clear()
+location.reload()
+
+}
+
+loadData()
+
+</script>
+
+</body>
+</html>
